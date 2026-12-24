@@ -16,6 +16,25 @@ import json
 
 from pandas import read_csv
 
+# Okabe-Ito colorblind-safe palette for consistent metric colors across PNG plots.
+PLOT_COLORS = {
+    'latency_min (ms)': '#56B4E9',
+    'latency_mean (ms)': '#0072B2',
+    'latency_p95 (ms)': '#009E73',
+    'latency_max (ms)': '#D55E00',
+    'latency_variance (ms) * 100': '#E69F00',
+    'maxrss (Mb)': '#CC79A7',
+    'data_received Mbits/s': '#0072B2',
+    'data_received Mbits/s (P95)': '#009E73',
+    'received': '#009E73',
+    'sent': '#0072B2',
+    'lost': '#D55E00',
+    'cpu_usage (%)': '#E69F00',
+    'virtual memory (Mb)': '#0072B2',
+    'physical memory (Mb)': '#009E73',
+    'resident anonymous memory (Mb)': '#CC79A7',
+}
+
 
 def read_performance_test_csv(csv_path, start_marker='---EXPERIMENT-START---\n'):
     """
