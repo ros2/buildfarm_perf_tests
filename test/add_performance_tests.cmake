@@ -112,6 +112,7 @@ function(add_performance_test
     set_tests_properties(test_performance_${TEST_NAME_SYNC_TOPIC} PROPERTIES
       RUN_SERIAL TRUE
       LABELS "performance"
+      FIXTURES_REQUIRED buildfarm_perf_results
     )
 
     # Inherit settings from single-process to run two-process tests
@@ -162,6 +163,7 @@ function(add_performance_test
       test_performance_two_process_${TEST_NAME_SYNC_TOPIC} PROPERTIES
       RUN_SERIAL TRUE
       LABELS "performance"
+      FIXTURES_REQUIRED buildfarm_perf_results
     )
   endforeach()
 
@@ -232,6 +234,7 @@ function(add_performance_test
   set_tests_properties(test_spinning_${TEST_NAME_SYNC} PROPERTIES
     RUN_SERIAL TRUE
     LABELS "performance"
+    FIXTURES_REQUIRED buildfarm_perf_results
   )
 
   #
@@ -311,6 +314,7 @@ function(add_performance_test
     set_tests_properties(test_pub_sub_${TEST_NAME_PUB_SUB} PROPERTIES
       RUN_SERIAL TRUE
       LABELS "performance"
+      FIXTURES_REQUIRED buildfarm_perf_results
     )
   endforeach()
 

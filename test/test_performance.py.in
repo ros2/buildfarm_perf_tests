@@ -8,6 +8,7 @@ import tempfile
 import unittest
 
 from buildfarm_perf_tests.launch import assert_wait_for_successful_exit
+from buildfarm_perf_tests.test_results import PLOT_COLORS
 from buildfarm_perf_tests.test_results import read_performance_test_csv
 from buildfarm_perf_tests.test_results import write_jenkins_benchmark_json
 from buildfarm_perf_tests.test_results import write_jenkins_plot_csv
@@ -88,7 +89,7 @@ def _raw_to_jenkins(dataframe, csv_path):
             'unit': 'Mbit/s',
         },
         'max_resident_set_size': {
-            'dblValue': values[3],
+            'dblValue': values[3] * BYTE_TO_KBYTE,
             'unit': 'MB',
         },
         'received_messages': {
@@ -132,7 +133,8 @@ def _raw_to_png(dataframe, png_path):
                     'latency_mean (ms)',
                     'latency_p95 (ms)',
                     'latency_variance (ms) * 100',
-                    'maxrss (Mb)']].plot(x='T_experiment', secondary_y=['maxrss (Mb)'])
+                    'maxrss (Mb)']].plot(
+        x='T_experiment', secondary_y=['maxrss (Mb)'], color=PLOT_COLORS)
 
     plot_name = 'One Process'
 
@@ -149,19 +151,21 @@ def _raw_to_png(dataframe, png_path):
     dataframe['data_received Mbits/s (P95)'] = percentils_data_received.iloc[5]
     ax = dataframe[['T_experiment',
                     'data_received Mbits/s',
-                    'data_received Mbits/s (P95)']].plot(x='T_experiment')
+                    'data_received Mbits/s (P95)']].plot(
+        x='T_experiment', color=PLOT_COLORS)
     plt.title('Performance ' + plot_name
               + ' Throughput (Mbits/s) Tests\n@TEST_NAME@ @SYNC_MODE@ @PERF_TEST_TOPIC@')
     ax.set_ylabel('Mbits/s')
     plt.savefig(png_path[:-4] + '_throughput.png')
 
-    ax = dataframe[['T_experiment', 'cpu_usage (%)']].plot(x='T_experiment')
+    ax = dataframe[['T_experiment', 'cpu_usage (%)']].plot(
+        x='T_experiment', color=PLOT_COLORS)
     plt.title('Performance ' + plot_name
               + ' tests CPU usage (%)\n@TEST_NAME@ @SYNC_MODE@ @PERF_TEST_TOPIC@')
     ax.set_ylabel('%')
     plt.savefig(png_path[:-4] + '_cpu_usage.png')
 
-    ax = dataframe.plot(kind='bar', y=['received', 'sent', 'lost'])
+    ax = dataframe.plot(kind='bar', y=['received', 'sent', 'lost'], color=PLOT_COLORS)
     plt.title(plot_name
               + ' Received/Sent messages per second and Lost messages\n'
               + '@TEST_NAME@ @SYNC_MODE@ @PERF_TEST_TOPIC@')

@@ -109,6 +109,7 @@ set(PERF_TEST_SKIP_two_process_CycloneDDS_sync ON
 find_package(ament_cmake_test REQUIRED)
 find_package(ament_cmake_flake8 REQUIRED)
 find_package(launch_testing_ament_cmake REQUIRED)
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
 find_package(rmw_implementation_cmake REQUIRED)
 
 ament_flake8(TESTNAME "flake8_generated"
@@ -128,4 +129,21 @@ set(GENERATE_CONFIG_YAML_CMD
 ament_add_test("config_generator_smoke_test"
   COMMAND ${GENERATE_CONFIG_YAML_CMD}
   GENERATE_RESULT_FOR_RETURN_CODE_ZERO
+)
+ament_add_test("test_plot_colors"
+  COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_plot_colors.py
+  GENERATE_RESULT_FOR_RETURN_CODE_ZERO
+)
+ament_add_test("test_plot_trends"
+  COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_plot_trends.py
+  GENERATE_RESULT_FOR_RETURN_CODE_ZERO
+)
+ament_add_test("generate_trend_plots"
+  COMMAND ${Python3_EXECUTABLE} -m buildfarm_perf_tests.trends
+    --results-dir "${AMENT_TEST_RESULTS_DIR}/${PROJECT_NAME}"
+  GENERATE_RESULT_FOR_RETURN_CODE_ZERO
+)
+set_tests_properties(generate_trend_plots PROPERTIES
+  FIXTURES_CLEANUP buildfarm_perf_results
+  LABELS "performance"
 )
