@@ -89,7 +89,7 @@ def _raw_to_jenkins(dataframe, csv_path):
             'unit': 'Mbit/s',
         },
         'max_resident_set_size': {
-            'dblValue': values[3],
+            'dblValue': values[3] * BYTE_TO_KBYTE,
             'unit': 'MB',
         },
         'received_messages': {
